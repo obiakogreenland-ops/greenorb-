@@ -1,14 +1,682 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GreenOrb Agency - AI-powered websites and business automation for Nigerian businesses.">
-    <title>GreenOrb Agency | AI-Powered Websites & Automation</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>GreenOrb Agency — AI Bridge for Nigerian Businesses, Churches & Creators</title>
+<meta name="description" content="GreenOrb Agency and AI Bridge build AI websites, WhatsApp automation, chatbots and content systems for Nigerian businesses, churches and creators. Start with a free sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4ec; --surface:#ffffff; --surface2:#e2eee0; --ink:#0b2417; --muted:#496355;
+  --line:#cfe0cf; --deep:#06301e; --deep2:#0a4a2c; --green:#0d9a57; --green-dark:#087a43;
+  --lime:#c6f24e; --lime-ink:#203a05; --wa:#1faa55; --chat-bg:#e7f0e4; --bubble:#ffffff; --bubble-me:#d9f2c2;
+  --shadow:0 18px 44px rgba(6,48,30,.14); --radius:22px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#05130c; --surface:#0c2115; --surface2:#12301e; --ink:#eaf6ee; --muted:#a9c4b2;
+    --line:#1e4230; --deep:#04220f; --deep2:#0a3d24; --green:#2fce7c; --green-dark:#2fce7c;
+    --lime:#c6f24e; --chat-bg:#0a1f13; --bubble:#16301f; --bubble-me:#1d4a2a;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--green-dark)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:56px 0 8px}
+.eyebrow{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dark);margin-bottom:10px}
+h2{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800;max-width:20ch}
+.lede{color:var(--muted);font-size:1.06rem;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 24px;border-radius:999px;
+  font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#178a44}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-ghost{background:transparent;color:#eaf6ee;border-color:rgba(234,246,238,.45)}
+.btn-ghost:hover{border-color:#eaf6ee}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn svg{flex:none}
 
+/* Nav */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:44px}
+.orb-mark{width:38px;height:38px;border-radius:50%;flex:none;position:relative;
+  background:radial-gradient(circle at 32% 28%,#eaffb0 0%,#8fe34a 26%,#17a35c 58%,#06301e 100%);
+  box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),0 6px 16px rgba(13,154,87,.35)}
+.orb-mark::after{content:"";position:absolute;inset:-6px -10px;border:2px solid color-mix(in srgb,var(--green) 55%,transparent);
+  border-radius:50%;transform:rotate(-18deg) scaleY(.42)}
+.brand b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.22rem;display:block;line-height:1;color:var(--ink)}
+.brand span{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav nav{display:none;gap:4px}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{background:var(--surface2)}
+.nav .btn{min-height:46px;padding:10px 18px;font-size:.94rem}
+@media(min-width:820px){.nav nav{display:flex}}
+
+/* Hero */
+.hero{padding-top:22px}
+.hero-panel{background:linear-gradient(150deg,var(--deep2),var(--deep) 62%);color:#eaf6ee;border-radius:32px;
+  padding:clamp(28px,6vw,60px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero-grid{display:grid;gap:36px;position:relative;z-index:2}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;align-items:center}}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{font-size:clamp(2.5rem,8vw,4.4rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .sub{color:#c4ddcb;font-size:1.12rem;margin-top:18px;max-width:54ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#c4ddcb;font-size:.94rem;font-weight:600;list-style:none;padding:0}
+.hero-points li{display:flex;gap:8px;align-items:center}
+.hero-points li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.orb-stage{position:relative;min-height:300px;display:grid;place-items:center}
+.big-orb{width:min(280px,68vw);aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 32% 26%,#f4ffc4 0%,#a5ec55 24%,#1db56a 52%,#0a6b3c 78%,#04220f 100%);
+  box-shadow:inset -34px -42px 70px rgba(0,0,0,.45),inset 18px 22px 44px rgba(255,255,255,.22),0 34px 70px rgba(0,0,0,.45)}
+.big-orb::before{content:"";position:absolute;inset:-13% -22%;border:2px solid rgba(198,242,78,.5);border-radius:50%;transform:rotate(-18deg) scaleY(.4)}
+.big-orb::after{content:"";position:absolute;inset:-4% -14%;border:1.5px dashed rgba(234,246,238,.35);border-radius:50%;transform:rotate(24deg) scaleY(.46)}
+.orbit-dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px rgba(198,242,78,.9);top:16%;right:9%}
+.chip{position:absolute;background:rgba(234,246,238,.96);color:#0b2417;border-radius:16px;padding:10px 14px;font-size:.86rem;font-weight:700;
+  box-shadow:0 14px 30px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;max-width:78%}
+.chip small{display:block;font-weight:600;color:#496355}
+.chip-a{left:0;top:6%}
+.chip-b{right:0;bottom:4%}
+.chip .tick{color:var(--wa);font-weight:800}
+
+/* Cards / services */
+.grid{display:grid;gap:16px;margin-top:30px}
+@media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{font-size:1.32rem;font-weight:700;margin-bottom:10px}
+.card p{color:var(--muted)}
+.card ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.card ul li{display:flex;gap:10px;color:var(--ink);font-weight:500}
+.card ul li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
+.svc-num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:.95rem;color:var(--green-dark);
+  background:var(--surface2);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.card .from{margin-top:18px;font-weight:800;color:var(--ink)}
+.card .from span{color:var(--muted);font-weight:600}
+
+/* Free sample builder */
+.sample-panel{background:var(--deep);color:#eaf6ee;border-radius:32px;padding:clamp(26px,5vw,48px);margin-top:30px;box-shadow:var(--shadow)}
+.sample-panel h3{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800}
+.sample-panel p{color:#c4ddcb;margin-top:12px;max-width:60ch}
+.sample-grid{display:grid;gap:26px}
+@media(min-width:900px){.sample-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+.field label{display:block;font-weight:700;margin:20px 0 9px}
+.field:first-child label{margin-top:24px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{border:1.5px solid rgba(234,246,238,.4);background:transparent;color:#eaf6ee;border-radius:999px;padding:11px 17px;
+  font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.pill[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.field input{width:100%;min-height:52px;border-radius:14px;border:1.5px solid rgba(234,246,238,.4);background:rgba(234,246,238,.08);
+  color:#fff;font:inherit;padding:12px 16px}
+.field input::placeholder{color:#9dbfa9}
+.preview-msg{background:rgba(234,246,238,.08);border:1px solid rgba(234,246,238,.22);border-radius:18px;padding:20px;margin-top:24px}
+.preview-msg .tag{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.preview-msg p{color:#eaf6ee;margin-top:9px;white-space:pre-line}
+.sample-panel .btn{margin-top:20px;width:100%}
+@media(min-width:900px){.sample-panel .btn{width:auto}}
+.fine{font-size:.88rem;color:#9dbfa9;margin-top:14px}
+
+/* Demos */
+.demo-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.demo-tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 18px;
+  font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.demo-tab[aria-selected="true"]{background:var(--deep);color:#eaf6ee;border-color:var(--deep)}
+.demo-grid{display:grid;gap:16px;margin-top:18px}
+@media(min-width:900px){.demo-grid{grid-template-columns:.9fr 1.1fr;align-items:stretch}}
+.phone{background:var(--chat-bg);border:1px solid var(--line);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.phone-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.phone-head .avatar{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#eaffb0,#17a35c 65%,#06301e);flex:none}
+.phone-head b{display:block;line-height:1.2}
+.phone-head span{font-size:.83rem;color:var(--muted)}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:.97rem;box-shadow:0 2px 6px rgba(6,48,30,.08)}
+.msg.in{background:var(--bubble);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.out{background:var(--bubble-me);align-self:flex-end;border-bottom-right-radius:6px}
+.msg small{display:block;text-align:right;color:var(--muted);font-size:.72rem;margin-top:4px}
+.demo-note{align-self:center;background:var(--surface2);color:var(--muted);font-size:.8rem;font-weight:600;border-radius:999px;padding:6px 14px;text-align:center}
+.demo-side h3{font-size:1.5rem;margin-bottom:10px}
+.demo-side .delivers{margin-top:18px}
+
+/* Steps */
+.steps{display:grid;gap:16px;margin-top:30px;counter-reset:step}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step::before{counter-increment:step;content:counter(step);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.6rem;color:var(--green)}
+.step h3{font-size:1.12rem;margin:8px 0}
+.step p{color:var(--muted);font-size:.96rem}
+
+/* Pricing */
+.price-card{display:flex;flex-direction:column}
+.price-card.featured{background:var(--deep);color:#eaf6ee;border-color:var(--deep)}
+.price-card.featured p,.price-card.featured ul li{color:#c4ddcb}
+.price-card.featured ul li{color:#eaf6ee}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;margin:14px 0 2px}
+.price small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.featured .price small{color:#9dbfa9}
+.badge{align-self:flex-start;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:.76rem;letter-spacing:.08em;
+  text-transform:uppercase;border-radius:999px;padding:6px 13px;margin-bottom:14px}
+.price-card .btn{margin-top:auto;padding-top:13px}
+.price-card ul{margin-bottom:24px}
+.kit{display:flex;flex-direction:column}
+.kit .price{font-size:1.55rem}
+.kit a.buy{margin-top:auto;padding-top:16px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.kit a.buy:hover{text-decoration:underline}
+.terms-strip{margin-top:18px;background:var(--surface2);border-radius:18px;padding:20px 24px;color:var(--ink);font-weight:500}
+.terms-strip b{font-weight:800}
+
+/* Channels */
+.channel{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.channel:hover{border-color:var(--green)}
+.channel .handle{color:var(--green-dark);font-weight:800}
+.channel .go{margin-top:auto;padding-top:16px;font-weight:800;color:var(--green-dark)}
+
+/* FAQ */
+.faq{margin-top:28px;display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 22px}
+summary{font-weight:700;font-size:1.05rem;cursor:pointer;padding:16px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;color:var(--green);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 20px;max-width:72ch}
+
+/* Footer */
+footer{margin-top:64px;background:var(--deep);color:#c4ddcb;border-radius:32px 32px 0 0;padding:48px 0 40px}
+footer h2{color:#eaf6ee}
+.foot-grid{display:grid;gap:34px}
+@media(min-width:900px){.foot-grid{grid-template-columns:1.2fr .8fr}}
+footer a{color:var(--lime)}
+.foot-links{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot-links a{color:#eaf6ee;text-decoration:none;font-weight:600;display:inline-flex;min-height:40px;align-items:center}
+.foot-links a:hover{color:var(--lime)}
+.foot-small{border-top:1px solid rgba(234,246,238,.18);margin-top:36px;padding-top:22px;font-size:.88rem;color:#9dbfa9;display:grid;gap:8px}
+
+/* Sticky WhatsApp bar */
+.sticky-wa{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.sticky-wa .inner{max-width:1120px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.sticky-wa p{font-weight:700;font-size:.95rem;display:none}
+@media(min-width:640px){.sticky-wa p{display:block}}
+.sticky-wa .btn{flex:1}
+@media(min-width:640px){.sticky-wa .btn{flex:none;margin-left:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="GreenOrb Agency home">
+      <span class="orb-mark" aria-hidden="true"></span>
+      <span><b>GreenOrb</b><span>Agency · AI Bridge</span></span>
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#demos">Demos</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#kits">Kits</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/2348115106084?text=Hello%20GreenOrb%2C%20I%27d%20like%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-panel">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">For Nigerian businesses, churches &amp; creators</p>
+          <h1>Your business, answering customers <em>while you work.</em></h1>
+          <p class="sub">GreenOrb Agency and AI Bridge set up AI websites, WhatsApp automation, chatbots and steady content systems — so enquiries get answered, follow-ups don’t slip, and your page keeps posting even on your busiest days.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lime" href="#free-sample">Get a free sample</a>
+            <a class="btn btn-ghost" href="#pricing">See honest pricing</a>
+          </div>
+          <ul class="hero-points">
+            <li>Free sample before you pay anything</li>
+            <li>You own your accounts — always</li>
+            <li>Preview and approve before anything posts</li>
+          </ul>
+        </div>
+        <div class="orb-stage" aria-hidden="true">
+          <div class="big-orb"></div>
+          <span class="orbit-dot"></span>
+          <div class="chip chip-a"><span>💬 “How much is delivery?”<small>Answered in seconds, day or night</small></span></div>
+          <div class="chip chip-b"><span class="tick">✓✓</span><span>Order confirmed<small>Customer followed up automatically</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="eyebrow">What we build</p>
+    <h2>Four systems that carry the busywork</h2>
+    <p class="lede">Pick one, or combine them. Everything is set up for you, explained in plain language, and handed over with you in control of your own accounts.</p>
+    <div class="grid grid-2">
+      <article class="card">
+        <div class="svc-num">01</div>
+        <h3>AI websites</h3>
+        <p>A fast, mobile-first website that explains what you sell, shows your prices clearly, and sends visitors straight to your WhatsApp — no visitor left wondering how to reach you.</p>
+        <ul>
+          <li>Services, prices and location up front</li>
+          <li>One-tap WhatsApp contact on every page</li>
+          <li>Built to load quickly on Nigerian networks</li>
+        </ul>
+        <p class="from">Part of Starter Setup <span>· from ₦25,000</span></p>
+      </article>
+      <article class="card">
+        <div class="svc-num">02</div>
+        <h3>WhatsApp automation &amp; replies</h3>
+        <p>Instant, polite replies to the questions you answer twenty times a day — price, location, opening hours, delivery — plus follow-ups so interested customers don’t go cold.</p>
+        <ul>
+          <li>Greeting, price-list and location replies</li>
+          <li>Order and booking confirmations</li>
+          <li>Follow-up messages that sound like you</li>
+        </ul>
+        <p class="from">Part of Starter Setup <span>· from ₦25,000</span></p>
+      </article>
+      <article class="card">
+        <div class="svc-num">03</div>
+        <h3>Chatbots</h3>
+        <p>A friendly assistant on your website or page that answers common questions, collects enquiries, and hands over to you personally whenever a customer needs a human.</p>
+        <ul>
+          <li>Trained on your real services and prices</li>
+          <li>Collects name, need and phone number</li>
+          <li>Hands over to you — never traps the customer</li>
+        </ul>
+        <p class="from">Quoted by scope <span>· international builds $150–$500</span></p>
+      </article>
+      <article class="card">
+        <div class="svc-num">04</div>
+        <h3>Content systems</h3>
+        <p>A steady stream of posts, captions and short videos planned in batches — so your page stays alive every day without you staring at a blank screen each morning.</p>
+        <ul>
+          <li>7-day and 30-day content calendars</li>
+          <li>Captions written in your voice</li>
+          <li>Short-form video ideas and scripts</li>
+        </ul>
+        <p class="from">Content Partner <span>· from ₦50,000/month</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FREE SAMPLE -->
+  <section id="free-sample">
+    <p class="eyebrow">Start here — it’s free</p>
+    <h2>See it working for your business first</h2>
+    <div class="sample-panel">
+      <div class="sample-grid">
+        <div>
+          <h3>Choose your free sample</h3>
+          <p>Tell us what you’d like and we’ll prepare it for your actual business — no payment, no obligation. If you love it, we talk about the full setup. If not, you keep the sample.</p>
+          <div class="field">
+            <label id="sample-label">I’d like a free…</label>
+            <div class="pills" role="group" aria-labelledby="sample-label" id="sample-pills">
+              <button type="button" class="pill" data-sample="7-day content calendar" aria-pressed="true">7-day content calendar</button>
+              <button type="button" class="pill" data-sample="set of WhatsApp reply templates" aria-pressed="false">WhatsApp reply templates</button>
+              <button type="button" class="pill" data-sample="set of 3 post captions" aria-pressed="false">3 post captions</button>
+              <button type="button" class="pill" data-sample="set of product descriptions" aria-pressed="false">Product descriptions</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="biz-input">Your business or page name (optional)</label>
+            <input id="biz-input" type="text" placeholder="e.g. JP Glam Studio, Asaba" autocomplete="organization">
+          </div>
+        </div>
+        <div>
+          <div class="preview-msg" aria-live="polite">
+            <span class="tag">Your WhatsApp message</span>
+            <p id="msg-preview"></p>
+          </div>
+          <a class="btn btn-wa" id="sample-cta" href="#" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            Send on WhatsApp — +234 811 510 6084
+          </a>
+          <p class="fine">Opens WhatsApp with your message ready to send. We reply personally — usually the same day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section id="demos">
+    <p class="eyebrow">Industry demos</p>
+    <h2>What it looks like in your kind of work</h2>
+    <p class="lede">Sample conversations showing how the replies and content work in practice. Tap your industry — your own setup would use your real prices, services and voice.</p>
+    <div class="demo-tabs" role="tablist" aria-label="Industry demos" id="demo-tabs"></div>
+    <div class="demo-grid">
+      <div class="phone" id="demo-phone" aria-live="polite"></div>
+      <article class="card demo-side">
+        <h3 id="demo-title"></h3>
+        <p id="demo-desc"></p>
+        <ul class="delivers" id="demo-delivers"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <p class="eyebrow">How it works</p>
+    <h2>Simple, and you stay in control</h2>
+    <div class="steps">
+      <div class="step"><h3>Free sample</h3><p>Message us on WhatsApp and get a sample made for your business — a calendar, captions, replies or product descriptions.</p></div>
+      <div class="step"><h3>Agree the plan</h3><p>We confirm exactly what will be built and the price, in writing, before any work starts. No surprises later.</p></div>
+      <div class="step"><h3>Preview &amp; approve</h3><p>You see everything before it goes live or gets posted. Nothing publishes without your approval.</p></div>
+      <div class="step"><h3>You own it</h3><p>Your accounts stay yours. We work through admin or editor access — we never ask for your password.</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <p class="eyebrow">Done-for-you pricing</p>
+    <h2>Honest prices, agreed before we start</h2>
+    <p class="lede">Ranges depend on scope — the exact figure is confirmed with you first. International website and chatbot builds are quoted at $150–$500 depending on scope.</p>
+    <div class="grid grid-3">
+      <article class="card price-card">
+        <h3>One video or campaign</h3>
+        <p>A single short video, promo or campaign pack for a launch, event or offer.</p>
+        <p class="price">₦10,000–₦30,000</p>
+        <ul>
+          <li>Script, visuals and caption</li>
+          <li>Preview before posting</li>
+          <li>Posting guidance included</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/2348115106084?text=Hello%20GreenOrb%2C%20I%27d%20like%20one%20video%20or%20campaign%20for%20my%20business." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </article>
+      <article class="card price-card featured">
+        <span class="badge">Most popular start</span>
+        <h3>Starter Setup</h3>
+        <p>Your page or website, WhatsApp replies and first content — set up properly, end to end.</p>
+        <p class="price">₦25,000–₦50,000</p>
+        <ul>
+          <li>Page/website setup and branding basics</li>
+          <li>WhatsApp greeting, price and follow-up replies</li>
+          <li>First content batch, approved by you</li>
+          <li>First pilot clients: ₦15,000–₦30,000</li>
+        </ul>
+        <a class="btn btn-lime" href="https://wa.me/2348115106084?text=Hello%20GreenOrb%2C%20I%27m%20interested%20in%20the%20Starter%20Setup." target="_blank" rel="noopener">Start with a free sample</a>
+      </article>
+      <article class="card price-card">
+        <h3>Content Partner</h3>
+        <p>Steady monthly content and reply support, so your page never goes quiet.</p>
+        <p class="price">₦50,000–₦120,000<small> /month</small></p>
+        <ul>
+          <li>Monthly content calendar and captions</li>
+          <li>Short-video ideas and scripts</li>
+          <li>Reply templates kept up to date</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/2348115106084?text=Hello%20GreenOrb%2C%20I%27m%20interested%20in%20the%20Content%20Partner%20plan." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </article>
+    </div>
+    <p class="terms-strip"><b>How payment works:</b> 50% to start, 50% on delivery. You approve previews before anything is posted. We don’t promise income, sales or virality — anyone who does is guessing with your money. What we promise is the work, delivered as agreed.</p>
+  </section>
+
+  <!-- SELAR KITS -->
+  <section id="kits">
+    <p class="eyebrow">Prefer to do it yourself?</p>
+    <h2>Ready-made kits on Selar</h2>
+    <p class="lede">Step-by-step kits you can buy and use at your own pace, with secure checkout and instant download through Selar.</p>
+    <div class="grid grid-3">
+      <article class="card kit"><h3>AI Content Starter Kit</h3><p>Start posting with AI help — prompts, templates and a simple weekly routine.</p><p class="price">₦7,500</p><a class="buy" href="https://selar.com/44k9o14358" target="_blank" rel="noopener">Get it on Selar →</a></article>
+      <article class="card kit"><h3>WhatsApp Business Automation Kit</h3><p>Reply templates and automation setups to answer customers faster.</p><p class="price">₦10,000</p><a class="buy" href="https://selar.com/518js6392c" target="_blank" rel="noopener">Get it on Selar →</a></article>
+      <article class="card kit"><h3>30-Day Content System</h3><p>A full month of post ideas and captions planned out for you.</p><p class="price">₦8,500</p><a class="buy" href="https://selar.com/256194w6hz" target="_blank" rel="noopener">Get it on Selar →</a></article>
+      <article class="card kit"><h3>AI Prompt Vault</h3><p>A library of ready prompts for captions, offers, replies and more.</p><p class="price">₦7,500</p><a class="buy" href="https://selar.com/094nu77h0n" target="_blank" rel="noopener">Get it on Selar →</a></article>
+      <article class="card kit"><h3>AI Income Skills Academy</h3><p>A practical course on offering AI content services to local businesses.</p><p class="price">₦25,000</p><a class="buy" href="https://selar.com/2x3h1203cc" target="_blank" rel="noopener">Get it on Selar →</a></article>
+      <article class="card kit"><h3>Premium Academy</h3><p>Small cohort (max 10), four live group Q&amp;As, portfolio review and 30 days of WhatsApp support.</p><p class="price">₦150,000</p><a class="buy" href="https://selar.com/4259244047" target="_blank" rel="noopener">Get it on Selar →</a></article>
+    </div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section id="channels">
+    <p class="eyebrow">Built with our own systems</p>
+    <h2>See the content engine at work</h2>
+    <p class="lede">We run our own faceless channels with the same content systems we set up for clients — daily short videos and long-form episodes, planned and produced with AI assistance.</p>
+    <div class="grid grid-2">
+      <a class="card channel" href="https://www.youtube.com/@BaobabBolt" target="_blank" rel="noopener">
+        <h3>Baobab Bolt</h3>
+        <p class="handle">@BaobabBolt on YouTube</p>
+        <p>African folktale-superhero Shorts, plus Baobab Atlas — long-form African and world history-mystery episodes.</p>
+        <span class="go">Watch on YouTube →</span>
+      </a>
+      <a class="card channel" href="https://youtube.com/@cinematicclips4" target="_blank" rel="noopener">
+        <h3>Cinematic Clips</h3>
+        <p class="handle">@cinematicclips4 on YouTube</p>
+        <p>Standalone epic cinematic moments — daily Shorts built for the feed.</p>
+        <span class="go">Watch on YouTube →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="eyebrow">Questions</p>
+    <h2>Before you message us</h2>
+    <div class="faq">
+      <details><summary>Is the free sample really free?</summary><p>Yes. Choose a 7-day content calendar, WhatsApp reply templates, 3 captions or product descriptions, and we prepare it for your business at no cost. There’s no obligation to buy anything afterwards — the sample is yours to keep either way.</p></details>
+      <details><summary>Do I have to give you my password?</summary><p>Never. Your accounts remain yours. Where we need access, you grant an admin, editor or manager role that you can remove at any time. Anyone asking for your password is a risk — including us, so we don’t.</p></details>
+      <details><summary>Will anything be posted without my approval?</summary><p>No. You preview and approve content before it is posted or goes live. That approval step is built into every plan.</p></details>
+      <details><summary>How do payments work?</summary><p>Done-for-you work is 50% to start and 50% on delivery, with the exact price agreed in writing first. Kits and courses are paid securely through Selar with instant download.</p></details>
+      <details><summary>Can you guarantee sales or viral videos?</summary><p>No — and be careful with anyone who does. We guarantee the agreed work: the setup, the replies, the content, delivered on schedule and approved by you. Results depend on your offer, market and consistency, and we’ll be honest with you about that from day one.</p></details>
+      <details><summary>I’m a church / creator / small shop. Is this for me?</summary><p>Yes. The systems adapt: service announcements and follow-up for churches, daily content for creators, price replies and order confirmations for shops. Start with the free sample and see it in your own context.</p></details>
+      <details><summary>I’m outside Nigeria. Can we work together?</summary><p>Yes. Website and chatbot builds for international clients are quoted at $150–$500 depending on scope, and everything is handled over WhatsApp and email.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--lime)">GreenOrb Agency · AI Bridge</p>
+        <h2>Start with something free.</h2>
+        <p style="margin-top:14px;max-width:52ch">Message us on WhatsApp, tell us about your business, church or channel, and we’ll prepare your free sample. One conversation is all it takes to see what’s possible.</p>
+        <p style="margin-top:22px"><a class="btn btn-wa" href="https://wa.me/2348115106084?text=Hello%20GreenOrb%2C%20I%27d%20like%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp — +234 811 510 6084</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="foot-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#free-sample">Free sample</a></li>
+          <li><a href="#demos">Industry demos</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#kits">Selar kits</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://www.youtube.com/@BaobabBolt" target="_blank" rel="noopener">Baobab Bolt on YouTube</a></li>
+          <li><a href="https://youtube.com/@cinematicclips4" target="_blank" rel="noopener">Cinematic Clips on YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-small">
+      <p><b style="color:#eaf6ee">Trust &amp; terms, in brief:</b> prices are agreed in writing before work starts · 50% to start, 50% on delivery · you approve previews before posting · your accounts and content remain yours · we never ask for passwords · no income, sales or virality guarantees · kit purchases are handled by Selar under their terms.</p>
+      <p>© GreenOrb Agency · AI Bridge — Nigeria. AI-assisted content is disclosed where platforms require it.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-wa">
+  <div class="inner">
+    <p>Free sample for your business — no payment, no obligation.</p>
+    <a class="btn btn-wa" href="https://wa.me/2348115106084?text=Hello%20GreenOrb%2C%20I%27d%20like%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+      Get my free sample
+    </a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "2348115106084";
+
+  /* Free-sample message builder */
+  var chosen = "7-day content calendar";
+  var pills = document.querySelectorAll("#sample-pills .pill");
+  var biz = document.getElementById("biz-input");
+  var preview = document.getElementById("msg-preview");
+  var cta = document.getElementById("sample-cta");
+
+  function updateSample(){
+    var name = biz.value.trim();
+    var msg = "Hello GreenOrb, I'd like a free " + chosen +
+      (name ? " for " + name : " for my business") +
+      ". Please tell me what you need from me to prepare it.";
+    preview.textContent = msg;
+    cta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  }
+  pills.forEach(function(p){
+    p.addEventListener("click", function(){
+      pills.forEach(function(q){ q.setAttribute("aria-pressed","false"); });
+      p.setAttribute("aria-pressed","true");
+      chosen = p.getAttribute("data-sample");
+      updateSample();
+    });
+  });
+  biz.addEventListener("input", updateSample);
+  updateSample();
+
+  /* Industry demos (sample conversations, clearly labelled) */
+  var demos = [
+    {
+      id:"salon", label:"Salon & beauty", name:"Glow Studio (sample)",
+      title:"Salons & beauty businesses",
+      desc:"Price and booking questions answered instantly, even while your hands are busy with a client. Follow-ups bring back customers who asked but didn't book.",
+      delivers:["Price-list and booking replies","Appointment reminders","Weekly style-inspiration captions"],
+      chat:[
+        ["in","Hi, how much is knotless braids, medium length?","9:41 AM"],
+        ["out","Hello! Medium knotless braids are ₦18,000 (hair not included). We have openings Thursday and Saturday — which suits you?","9:41 AM"],
+        ["in","Saturday please. 10am?","9:43 AM"],
+        ["out","Booked for Saturday 10am ✓ We'll send a reminder on Friday. Please come with your hair washed and blow-dried.","9:43 AM"]
+      ]
+    },
+    {
+      id:"church", label:"Churches", name:"Grace Assembly (sample)",
+      title:"Churches & ministries",
+      desc:"Service times, directions and event details answered warmly at any hour, plus steady weekly content — verse posts, service reminders and follow-up for first-time visitors.",
+      delivers:["Service-time and location replies","Weekly verse & reminder posts","First-time visitor follow-up messages"],
+      chat:[
+        ["in","Good evening, what time is Sunday service?","8:12 PM"],
+        ["out","Good evening and welcome! Sunday service starts 9:00 AM (workers' meeting 8:15 AM). We're at 14 Church Road — shall I send directions?","8:12 PM"],
+        ["in","Yes please. Is there children's church?","8:14 PM"],
+        ["out","Yes, children's church runs during the main service for ages 3–12. Directions sent ✓ We look forward to seeing you Sunday.","8:14 PM"]
+      ]
+    },
+    {
+      id:"shop", label:"Shops & skincare", name:"Natural Glow Store (sample)",
+      title:"Shops & product sellers",
+      desc:"Product questions, prices and delivery details answered in seconds, with clear product descriptions that help customers choose — and order confirmations that build trust.",
+      delivers:["Product descriptions that sell clearly","Price, delivery & payment replies","Order confirmations and follow-ups"],
+      chat:[
+        ["in","Hello, is the body scrub set available?","1:05 PM"],
+        ["out","Hello! Yes, the full body scrub & cream set is available. Delivery within the city is same-day; nationwide takes 2–3 days. Would you like me to reserve one for you?","1:05 PM"],
+        ["in","Yes. How do I pay?","1:07 PM"],
+        ["out","Great — you can pay on delivery within the city, or by transfer for nationwide orders. Please send your name and delivery address to confirm ✓","1:07 PM"]
+      ]
+    },
+    {
+      id:"clinic", label:"Clinics & physio", name:"CarePoint Physio (sample)",
+      title:"Clinics & physiotherapy",
+      desc:"Appointment enquiries handled politely and promptly, with reminders that reduce no-shows — while anything medical is handed straight to your team.",
+      delivers:["Booking and location replies","Appointment reminders","Educational health-tip content"],
+      chat:[
+        ["in","Hi, do you offer cupping therapy? Where are you located?","10:20 AM"],
+        ["out","Hello! Yes, cupping therapy is available. We're in Section 3, opposite the estate gate. Would you like to book an assessment first?","10:20 AM"],
+        ["in","Yes, tomorrow afternoon if possible.","10:22 AM"],
+        ["out","Tomorrow 3:00 PM is open ✓ Please arrive 10 minutes early. We'll send a reminder in the morning.","10:22 AM"]
+      ]
+    },
+    {
+      id:"creator", label:"Creators", name:"Daily Clips (sample)",
+      title:"Creators & channels",
+      desc:"A content system that keeps you posting daily — ideas, scripts and captions planned in batches, with an engagement question on every post to spark comments.",
+      delivers:["7-day and 30-day content calendars","Short-video scripts and captions","Engagement questions for every post"],
+      chat:[
+        ["in","I keep running out of video ideas 😩","7:30 PM"],
+        ["out","Here's this week's batch: Mon — myth-busting hook, Tue — behind the scenes, Wed — answer a follower question… Full scripts are in your calendar ✓","7:30 PM"],
+        ["in","And captions?","7:32 PM"],
+        ["out","Written for each day, ending with a question to drive comments. Preview them and approve before posting.","7:32 PM"]
+      ]
+    },
+    {
+      id:"farm", label:"Farms & produce", name:"Green Acres Farm (sample)",
+      title:"Farms & produce sellers",
+      desc:"Seasonal availability, prices on inquiry and delivery areas answered clearly — plus weekly posts that show what's growing and what's ready to buy.",
+      delivers:["Availability & price-on-inquiry replies","Weekly harvest update posts","Buyer follow-up messages"],
+      chat:[
+        ["in","Hello, do you have banana suckers for sale?","6:48 AM"],
+        ["out","Hello! Yes, banana and native coconut suckers are available. Prices are on inquiry depending on quantity — how many are you looking for?","6:48 AM"],
+        ["in","About 50 banana suckers.","6:52 AM"],
+        ["out","Thank you — we'll confirm the price for 50 and the delivery options shortly. Sorrel, pumpkin and sweet peppers are also coming soon ✓","6:52 AM"]
+      ]
+    }
+  ];
+
+  var tabsEl = document.getElementById("demo-tabs");
+  var phone = document.getElementById("demo-phone");
+  var dTitle = document.getElementById("demo-title");
+  var dDesc = document.getElementById("demo-desc");
+  var dDelivers = document.getElementById("demo-delivers");
+
+  function renderDemo(d){
+    phone.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "phone-head";
+    head.innerHTML = '<span class="avatar" aria-hidden="true"></span><span><b></b><span>online · replies instantly</span></span>';
+    head.querySelector("b").textContent = d.name;
+    phone.appendChild(head);
+    var note = document.createElement("div");
+    note.className = "demo-note";
+    note.textContent = "Sample conversation — your setup uses your real prices";
+    phone.appendChild(note);
+    d.chat.forEach(function(m){
+      var el = document.createElement("div");
+      el.className = "msg " + m[0];
+      el.textContent = m[1];
+      var t = document.createElement("small");
+      t.textContent = m[2] + (m[0] === "out" ? " ✓✓" : "");
+      el.appendChild(t);
+      phone.appendChild(el);
+    });
+    dTitle.textContent = d.title;
+    dDesc.textContent = d.desc;
+    dDelivers.innerHTML = "";
+    d.delivers.forEach(function(item){
+      var li = document.createElement("li");
+      li.textContent = item;
+      dDelivers.appendChild(li);
+    });
+  }
+
+  demos.forEach(function(d, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "demo-tab";
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.textContent = d.label;
+    b.addEventListener("click", function(){
+      tabsEl.querySelectorAll(".demo-tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      b.setAttribute("aria-selected","true");
+      renderDemo(d);
+    });
+    tabsEl.appendChild(b);
+  });
+  renderDemo(demos[0]);
+})();
+</script>
+</body>
+</html>
