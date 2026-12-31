@@ -203,6 +203,42 @@ footer a{color:var(--lime)}
 .foot-links a:hover{color:var(--lime)}
 .foot-small{border-top:1px solid rgba(234,246,238,.18);margin-top:36px;padding-top:22px;font-size:.88rem;color:#9dbfa9;display:grid;gap:8px}
 
+/* AI Assistant (restored from the original GreenOrb site) */
+.assistant-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  max-width:680px;margin:30px auto 0;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.assistant-head{display:flex;align-items:center;gap:13px;padding:18px 22px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.assistant-head .avatar{width:48px;height:48px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 32% 28%,#eaffb0,#17a35c 65%,#06301e)}
+.assistant-head b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;line-height:1.2}
+.assistant-head .status{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:7px}
+.assistant-head .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.assistant-log{background:var(--chat-bg);padding:20px;display:flex;flex-direction:column;gap:10px;
+  height:400px;overflow-y:auto;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.assistant-log{scroll-behavior:auto}}
+.assistant-log .msg{white-space:pre-line}
+.assistant-log .msg a{font-weight:800}
+.typing{display:flex;gap:5px;align-items:center;background:var(--bubble);align-self:flex-start;
+  padding:14px 16px;border-radius:18px;border-bottom-left-radius:6px;box-shadow:0 2px 6px rgba(6,48,30,.08)}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.assistant-chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 4px;background:var(--surface)}
+.assistant-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:9px 15px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;min-height:42px}
+.assistant-chip:hover{border-color:var(--green);color:var(--green-dark)}
+.assistant-form{display:flex;gap:10px;padding:14px 18px 18px;background:var(--surface)}
+.assistant-form input{flex:1;min-width:0;min-height:52px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit;padding:12px 16px}
+.assistant-form input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.assistant-send{flex:none;width:52px;height:52px;border-radius:14px;border:none;background:var(--green);
+  color:#fff;cursor:pointer;display:grid;place-items:center}
+.assistant-send:hover{background:var(--green-dark)}
+.assistant-send:disabled{opacity:.5;cursor:default}
+.assistant-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px}
+.assistant-note a{font-weight:700}
+
 /* Sticky WhatsApp bar */
 .sticky-wa{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
@@ -224,6 +260,7 @@ footer a{color:var(--lime)}
     <nav aria-label="Page sections">
       <a href="#services">Services</a>
       <a href="#demos">Demos</a>
+      <a href="#chatbot">AI Assistant</a>
       <a href="#pricing">Pricing</a>
       <a href="#kits">Kits</a>
       <a href="#faq">FAQ</a>
@@ -369,6 +406,32 @@ footer a{color:var(--lime)}
     </div>
   </section>
 
+  <!-- AI ASSISTANT -->
+  <section id="chatbot">
+    <p class="eyebrow">AI demo</p>
+    <h2>Try our AI assistant</h2>
+    <p class="lede">Experience how your customers will interact with your business 24/7. Ask about services, prices or your free sample — the GreenOrb Assistant replies instantly, just like the one we can set up for you.</p>
+    <div class="assistant-card">
+      <div class="assistant-head">
+        <span class="avatar" aria-hidden="true"></span>
+        <span>
+          <b>GreenOrb Assistant</b>
+          <span class="status"><span class="dot" aria-hidden="true"></span>Online · Replies instantly</span>
+        </span>
+      </div>
+      <div class="assistant-log" id="assistant-log" role="log" aria-live="polite" aria-label="Conversation with the GreenOrb Assistant"></div>
+      <div class="assistant-chips" id="assistant-chips" aria-label="Suggested questions"></div>
+      <form class="assistant-form" id="assistant-form">
+        <label class="sr-only" for="assistant-input" style="position:absolute;left:-9999px">Type your message to the GreenOrb Assistant</label>
+        <input id="assistant-input" type="text" placeholder="Type your message…" autocomplete="off" maxlength="500">
+        <button class="assistant-send" id="assistant-send" type="submit" aria-label="Send message">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+        </button>
+      </form>
+    </div>
+    <p class="assistant-note">This demo assistant answers common questions about our services, prices and free samples. Prefer a person? <a href="https://wa.me/2348115106084?text=Hello%20GreenOrb%2C%20I%27d%20like%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">Chat with us on WhatsApp — +234 811 510 6084</a></p>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section id="how">
     <p class="eyebrow">How it works</p>
@@ -493,6 +556,7 @@ footer a{color:var(--lime)}
           <li><a href="#services">Services</a></li>
           <li><a href="#free-sample">Free sample</a></li>
           <li><a href="#demos">Industry demos</a></li>
+          <li><a href="#chatbot">AI Assistant</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#kits">Selar kits</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -676,6 +740,187 @@ footer a{color:var(--lime)}
     tabsEl.appendChild(b);
   });
   renderDemo(demos[0]);
+})();
+
+/* GreenOrb Assistant — restored from the original GreenOrb website.
+   Answers instantly from the services, prices and terms on this page,
+   and hands over to WhatsApp whenever a person is needed. */
+(function(){
+  "use strict";
+  var WA_LINK = "https://wa.me/2348115106084?text=" +
+    encodeURIComponent("Hello GreenOrb, I'd like a free sample for my business.");
+  var log = document.getElementById("assistant-log");
+  var form = document.getElementById("assistant-form");
+  var input = document.getElementById("assistant-input");
+  var sendBtn = document.getElementById("assistant-send");
+  var chipsEl = document.getElementById("assistant-chips");
+  if (!log || !form) return;
+
+  var bizType = "";
+  var busy = false;
+
+  function scrollDown(){ log.scrollTop = log.scrollHeight; }
+
+  /* Bot text may contain [label](url) links; everything else is plain text. */
+  function appendBot(text){
+    var el = document.createElement("div");
+    el.className = "msg in";
+    var re = /\[([^\]]+)\]\((https?:[^)\s]+|#[a-z-]+)\)/g;
+    var last = 0, m;
+    while ((m = re.exec(text)) !== null){
+      el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement("a");
+      a.href = m[2];
+      a.textContent = m[1];
+      if (m[2].charAt(0) !== "#"){ a.target = "_blank"; a.rel = "noopener"; }
+      el.appendChild(a);
+      last = m.index + m[0].length;
+    }
+    el.appendChild(document.createTextNode(text.slice(last)));
+    log.appendChild(el);
+    scrollDown();
+  }
+
+  function appendUser(text){
+    var el = document.createElement("div");
+    el.className = "msg out";
+    el.textContent = text;
+    log.appendChild(el);
+    scrollDown();
+  }
+
+  var businesses = [
+    { key:"salon", re:/salon|hair|braid|beauty|makeup|barber|spa|nails?/,
+      reply:"For a salon or beauty business, we set up instant replies for prices and bookings — so enquiries get answered even while your hands are busy with a client — plus appointment reminders and weekly style-inspiration captions.\n\nWould you like a free 7-day content calendar or WhatsApp reply templates for your salon? You can [choose your free sample here](#free-sample)." },
+    { key:"church", re:/church|ministry|pastor|parish|mosque|fellowship/,
+      reply:"For churches and ministries, we set up warm, instant replies for service times, directions and events, plus steady weekly content — verse posts, service reminders and follow-up for first-time visitors.\n\nWould you like a free 7-day content calendar for your church? You can [choose your free sample here](#free-sample)." },
+    { key:"shop", re:/shop|store|skincare|sell|boutique|fashion|products?|cosmetics?/,
+      reply:"For shops and product sellers, we write clear product descriptions, set up price, delivery and payment replies, and send order confirmations that build trust — all answered in seconds.\n\nWould you like free product descriptions or WhatsApp reply templates? You can [choose your free sample here](#free-sample)." },
+    { key:"clinic", re:/clinic|physio|hospital|dental|doctor|health|pharmacy|therapy/,
+      reply:"For clinics and physiotherapy practices, we handle appointment enquiries politely and promptly, with reminders that reduce no-shows — while anything medical is handed straight to your team.\n\nWould you like free WhatsApp reply templates for bookings? You can [choose your free sample here](#free-sample)." },
+    { key:"creator", re:/creator|youtube|tiktok|channel|influencer|content creator|videos?/,
+      reply:"For creators, we build a content system that keeps you posting daily — ideas, scripts and captions planned in batches, with an engagement question on every post to spark comments. We run our own channels, Baobab Bolt and Cinematic Clips, the same way.\n\nWould you like a free 7-day content calendar? You can [choose your free sample here](#free-sample)." },
+    { key:"farm", re:/farm|produce|crops?|poultry|livestock|agric/,
+      reply:"For farms and produce sellers, we set up clear replies for seasonal availability, prices on inquiry and delivery areas, plus weekly posts showing what's growing and what's ready to buy.\n\nWould you like a free 7-day content calendar for your farm? You can [choose your free sample here](#free-sample)." },
+    { key:"hotel", re:/hotel|restaurant|eatery|food|catering|school|real estate|property|estate agent/,
+      reply:"We can set up an AI website and WhatsApp replies for your business — answering prices, availability and booking questions instantly, day or night, and following up so enquiries don't go cold.\n\nThe best first step is a free sample made for your business. You can [choose your free sample here](#free-sample)." }
+  ];
+
+  function answer(raw){
+    var q = " " + raw.toLowerCase().trim() + " ";
+
+    for (var i = 0; i < businesses.length; i++){
+      if (businesses[i].re.test(q)){ bizType = businesses[i].key; return businesses[i].reply; }
+    }
+    if (/\b(hi|hello|hey|good (morning|afternoon|evening)|how far)\b/.test(q) && q.length < 40){
+      return "Hello, and welcome to GreenOrb Agency! I can tell you about our AI websites, WhatsApp automation, chatbots and content systems — or help you claim a free sample.\n\nWhat type of business do you have?";
+    }
+    if (/free sample|free trial|sample/.test(q)){
+      return "Your free sample is exactly that — free, with no obligation. Choose one: a 7-day content calendar, WhatsApp reply templates, 3 post captions, or product descriptions, prepared for your actual business.\n\n[Choose your free sample here](#free-sample), or [message us on WhatsApp](" + WA_LINK + ") and tell us about your business.";
+    }
+    if (/price|cost|how much|charge|fee|pay|naira|₦|\$|dollar|budget|afford/.test(q)){
+      return "Here are our honest prices, agreed in writing before we start:\n\n• Starter Setup (page/website, WhatsApp replies, first content): ₦25,000–₦50,000 — first pilot clients ₦15,000–₦30,000\n• Content Partner: ₦50,000–₦120,000/month\n• One video or campaign: ₦10,000–₦30,000\n• International website/chatbot builds: $150–$500\n\nPayment is 50% to start, 50% on delivery. And your first step can be free — [claim a free sample](#free-sample) and see the quality before paying anything.";
+    }
+    if (/kit|selar|course|academy|learn|myself|diy|do it myself/.test(q)){
+      return "If you prefer to do it yourself, our ready-made kits are on Selar with secure checkout and instant download:\n\n• AI Content Starter Kit — ₦7,500\n• WhatsApp Business Automation Kit — ₦10,000\n• 30-Day Content System — ₦8,500\n• AI Prompt Vault — ₦7,500\n• AI Income Skills Academy — ₦25,000\n• Premium Academy (max 10 students) — ₦150,000\n\nYou'll find them in the [kits section](#kits) of this page.";
+    }
+    if (/website|web ?site|landing page|online store|e-?commerce/.test(q)){
+      return "We build fast, mobile-first AI websites that explain what you sell, show your prices clearly, and send visitors straight to your WhatsApp — built to load quickly on Nigerian networks.\n\nA website is part of our Starter Setup (₦25,000–₦50,000; pilots ₦15,000–₦30,000). Shall I point you to a [free sample](#free-sample) first so you can see our work?";
+    }
+    if (/whatsapp|auto.?repl|automation|follow.?up|booking|appointment/.test(q)){
+      return "Our WhatsApp automation answers the questions you repeat twenty times a day — price, location, opening hours, delivery — instantly and politely, confirms orders and bookings, and follows up so interested customers don't go cold.\n\nIt's part of the Starter Setup, and you can start with free WhatsApp reply templates: [choose your free sample](#free-sample).";
+    }
+    if (/chatbot|chat ?bot|assistant|ai agent/.test(q)){
+      return "You're chatting with one right now! We build friendly assistants like me for your website or page — trained on your real services and prices, collecting enquiries, and handing over to you personally whenever a customer needs a human.\n\nChatbot builds are quoted by scope (international builds $150–$500). Would you like one for your business? [Talk to us on WhatsApp](" + WA_LINK + ").";
+    }
+    if (/content|caption|post|social media|facebook|instagram/.test(q)){
+      return "Our content systems keep your page alive every day: 7-day and 30-day calendars, captions in your voice, and short-video ideas and scripts — planned in batches so you never stare at a blank screen.\n\nContent Partner plans run ₦50,000–₦120,000/month, and your first 7-day calendar can be free: [claim your free sample](#free-sample).";
+    }
+    if (/password|own my|ownership|access|admin|account/.test(q)){
+      return "Your accounts always remain yours. We work through admin, editor or manager access that you can remove at any time — we never ask for your password. Anyone who does is a risk.";
+    }
+    if (/approve|approval|preview|before posting|permission/.test(q)){
+      return "Nothing is posted or goes live without your approval. You preview everything first — that approval step is built into every plan.";
+    }
+    if (/guarantee|viral|sales|income|rich|money back/.test(q)){
+      return "We don't promise income, sales or virality — anyone who does is guessing with your money. What we guarantee is the agreed work: the setup, the replies and the content, delivered on schedule and approved by you.";
+    }
+    if (/outside nigeria|international|abroad|uk|usa|america|canada|ghana|kenya|south africa/.test(q)){
+      return "Yes, we work with clients outside Nigeria. Website and chatbot builds for international clients are quoted at $150–$500 depending on scope, and everything is handled over WhatsApp and email.\n\n[Tell us about your project on WhatsApp](" + WA_LINK + ").";
+    }
+    if (/how (long|fast|soon)|when|start|begin|get started|sign up|join/.test(q)){
+      return "Getting started takes one WhatsApp message. First we prepare your free sample, then we agree the plan and exact price in writing before any work begins — no surprises later.\n\n[Claim your free sample](#free-sample) or [message us on WhatsApp](" + WA_LINK + ") to begin.";
+    }
+    if (/human|person|agent|call|phone|contact|talk to|speak/.test(q)){
+      return "Of course — a real person is one tap away. [Chat with GreenOrb on WhatsApp — +234 811 510 6084](" + WA_LINK + "). We reply personally, usually the same day.";
+    }
+    if (/baobab|cinematic|channel|watch/.test(q)){
+      return "We run our own faceless channels with the same systems we set up for clients: Baobab Bolt (African folktale-superhero Shorts and Baobab Atlas history episodes) and Cinematic Clips (daily epic moments) on YouTube. You'll find both in the [channels section](#channels).";
+    }
+    if (/who are you|your name|are you (a )?(robot|ai|human|real)/.test(q)){
+      return "I'm the GreenOrb Assistant — the AI assistant for GreenOrb Agency. I answer questions about our services and prices instantly, day or night, and hand over to a person on WhatsApp whenever you need one. It's exactly the kind of assistant we can build for your business too.\n\nWhat type of business do you have?";
+    }
+    if (/thank|thanks|great|nice|awesome|perfect/.test(q)){
+      return "You're very welcome! If you'd like to see what we can do for your business, your [free sample](#free-sample) is ready whenever you are — no payment, no obligation.";
+    }
+    if (/\b(bye|goodbye|later)\b/.test(q)){
+      return "Goodbye for now! Whenever you're ready, your free sample is waiting — just [message us on WhatsApp](" + WA_LINK + ").";
+    }
+    if (/service|offer|do you do|help (me|with)|build/.test(q)){
+      return "GreenOrb Agency and AI Bridge build four systems for Nigerian businesses, churches and creators:\n\n• AI websites\n• WhatsApp automation & replies\n• Chatbots like me\n• Content systems\n\nEverything starts with a free sample. What type of business do you have? I'll point you to the right fit.";
+    }
+    return "I can help with our services, prices, free samples and kits — try asking \"How much does it cost?\" or tell me what type of business you have (salon, church, shop, clinic, creator…).\n\nFor anything else, a person can help right away: [chat on WhatsApp](" + WA_LINK + ").";
+  }
+
+  function reply(userText){
+    busy = true;
+    sendBtn.disabled = true;
+    var typing = document.createElement("div");
+    typing.className = "typing";
+    typing.setAttribute("aria-hidden", "true");
+    typing.innerHTML = "<span></span><span></span><span></span>";
+    log.appendChild(typing);
+    scrollDown();
+    var text = answer(userText);
+    var delay = Math.min(600 + text.length, 1400);
+    setTimeout(function(){
+      typing.remove();
+      appendBot(text);
+      busy = false;
+      sendBtn.disabled = false;
+    }, delay);
+  }
+
+  function send(text){
+    var clean = text.trim();
+    if (!clean || busy) return;
+    appendUser(clean);
+    reply(clean);
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    send(input.value);
+    input.value = "";
+    input.focus();
+  });
+
+  ["How much does it cost?", "I want a free sample",
+   "I have a salon", "Talk to a human"].forEach(function(label){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "assistant-chip";
+    b.textContent = label;
+    b.addEventListener("click", function(){ send(label); });
+    chipsEl.appendChild(b);
+  });
+
+  appendBot("Hello! I am the AI assistant for GreenOrb Agency. I can help you with:\n\n" +
+    "• Website design & development\n" +
+    "• AI chatbot integration\n" +
+    "• WhatsApp Business setup\n" +
+    "• Business automation\n\n" +
+    "What type of business do you have?");
 })();
 </script>
 </body>
